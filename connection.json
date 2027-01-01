@@ -1,0 +1,41 @@
+{
+  "parameters": [
+    {
+      "name": "endpoint",
+      "type": "url",
+      "label": "MCP Endpoint URL",
+      "default": "https://console.dailyorderz.com/api/mcp/v1",
+      "required": true
+    },
+    {
+      "name": "accessToken",
+      "type": "password",
+      "label": "Merchant MCP Access Token",
+      "help": "Create a scoped do_mcp_... token in console.dailyorderz.com/merchant/marketplace. Financial gateways, wallets, KYC, and staff permissions are permanently blocked.",
+      "required": true
+    }
+  ],
+  "communication": {
+    "url": "{{parameters.endpoint}}",
+    "method": "POST",
+    "headers": {
+      "Authorization": "Bearer {{parameters.accessToken}}",
+      "Content-Type": "application/json",
+      "Accept": "application/json, text/event-stream"
+    },
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": "dashboard_overview",
+        "arguments": {}
+      }
+    },
+    "response": {
+      "error": {
+        "message": "{{body.error.message}}"
+      }
+    }
+  }
+}

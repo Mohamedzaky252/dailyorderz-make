@@ -1,0 +1,44 @@
+{
+  "name": "callMcpTool",
+  "label": "Call MCP Tool (All 117 Tools)",
+  "description": "Executes any DailyOrderz Merchant MCP tool. Write operations default to safe dry-run preview unless confirmWrite is enabled.",
+  "parameters": [
+    {
+      "name": "toolName",
+      "type": "text",
+      "label": "MCP Tool Name",
+      "required": true,
+      "help": "Exact tool name from tools/list (e.g. orders_list, sales_report_summary, order_update_status)."
+    },
+    {
+      "name": "argumentsJson",
+      "type": "text",
+      "label": "Arguments (JSON)",
+      "default": "{}",
+      "required": false
+    },
+    {
+      "name": "confirmWrite",
+      "type": "boolean",
+      "label": "Confirm Write Operation",
+      "default": false,
+      "help": "Leave off for safe dry-run preview."
+    }
+  ],
+  "communication": {
+    "url": "",
+    "method": "POST",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "{{now}}",
+      "method": "tools/call",
+      "params": {
+        "name": "{{parameters.toolName}}",
+        "arguments": "{{merge(parseJSON(ifempty(parameters.argumentsJson, '{}')), if(parameters.confirmWrite, {'confirm': true}, {}))}}"
+      }
+    },
+    "response": {
+      "output": "{{parseJSON(body.result.content[1].text)}}"
+    }
+  }
+}

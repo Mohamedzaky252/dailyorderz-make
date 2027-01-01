@@ -1,0 +1,18 @@
+{
+  "baseUrl": "{{connection.endpoint || 'https://console.dailyorderz.com/api/mcp/v1'}}",
+  "headers": {
+    "Authorization": "Bearer {{connection.accessToken}}",
+    "Content-Type": "application/json",
+    "Accept": "application/json, text/event-stream"
+  },
+  "response": {
+    "error": {
+      "message": "{{if(body.error.message, body.error.message, body.result.content[1].text)}}"
+    }
+  },
+  "log": {
+    "sanitize": [
+      "request.headers.authorization"
+    ]
+  }
+}
